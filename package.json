@@ -1,6 +1,6 @@
 {
   "name": "compute-scroll-into-view",
-  "version": "4.0.0",
+  "version": "4.0.0-kagi.1",
   "description": "The engine that powers scroll-into-view-if-needed",
   "keywords": [
     "if-needed",

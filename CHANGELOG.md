@@ -1,5 +1,11 @@
 # compute-scroll-into-view
 
+## 4.0.0-kagi.1
+
+### Patch Changes
+
+- Only read `frameElement` for the root element, so a cross-origin iframe doesn't log an error in Safari
+
 ## 4.0.0
 
 ### Major Changes
