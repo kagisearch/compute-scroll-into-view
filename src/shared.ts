@@ -36,11 +36,15 @@ export const getFrameElement = (el: Element): Element | null => {
 
 const isHiddenByFrame = (el: Element): boolean => {
   const { documentElement, scrollingElement } = el.ownerDocument
+  // Only the root can be clipped by a frame. Reading `frameElement` from a cross-origin frame logs an
+  // error in Safari, so other elements don't read it
+  if (el !== documentElement && el !== scrollingElement) {
+    return false
+  }
   const frame = getFrameElement(el)
   // An iframe clips its document's viewport, not the overflow: visible elements in it
   return (
     !!frame &&
-    (el === documentElement || el === scrollingElement) &&
     (frame.clientHeight < el.scrollHeight || frame.clientWidth < el.scrollWidth)
   )
 }
